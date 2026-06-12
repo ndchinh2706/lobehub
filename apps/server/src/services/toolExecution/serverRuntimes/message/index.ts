@@ -10,6 +10,7 @@ import { and, eq } from 'drizzle-orm';
 import {
   getEnabledMessengerPlatforms,
   getMessengerDiscordConfig,
+  getMessengerLarkConfig,
   getMessengerSlackConfig,
   getMessengerTelegramConfig,
 } from '@/config/messenger';
@@ -447,10 +448,11 @@ export const messageRuntime: ServerRuntimeRegistration = {
           .listSerializedPlatforms()
           .filter((def) => enabledSet.has(def.id));
 
-        const [discordConfig, slackConfig, telegramConfig] = await Promise.all([
+        const [discordConfig, slackConfig, telegramConfig, larkConfig] = await Promise.all([
           enabledSet.has('discord') ? getMessengerDiscordConfig() : Promise.resolve(null),
           enabledSet.has('slack') ? getMessengerSlackConfig() : Promise.resolve(null),
           enabledSet.has('telegram') ? getMessengerTelegramConfig() : Promise.resolve(null),
+          enabledSet.has('lark') ? getMessengerLarkConfig() : Promise.resolve(null),
         ]);
 
         return definitions.map((def) => ({
@@ -459,7 +461,9 @@ export const messageRuntime: ServerRuntimeRegistration = {
               ? slackConfig?.appId
               : def.id === 'discord'
                 ? discordConfig?.applicationId
-                : undefined,
+                : def.id === 'lark'
+                  ? larkConfig?.appId
+                  : undefined,
           botUsername: def.id === 'telegram' ? telegramConfig?.botUsername : undefined,
           id: def.id,
           name: def.name,

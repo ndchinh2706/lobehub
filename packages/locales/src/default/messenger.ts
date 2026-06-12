@@ -107,6 +107,8 @@ export default {
   'messenger.discord.userPending.name': 'Not linked yet',
   'messenger.list.discord.description':
     'Chat with your LobeHub agents on Discord by DMing the LobeHub bot from any server.',
+  'messenger.list.lark.description':
+    'Chat with your LobeHub agents on Lark by DMing the official LobeHub bot.',
   'messenger.list.slack.description':
     'Chat with your LobeHub agents on Slack by DMing or mentioning @LobeHub in any workspace.',
   'messenger.list.telegram.description':

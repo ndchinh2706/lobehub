@@ -1,9 +1,11 @@
 import { discord } from './discord';
+import { lark } from './lark';
 import { MessengerPlatformRegistry } from './registry';
 import { slack } from './slack';
 import { telegram } from './telegram';
 
 export { MessengerDiscordBinder } from './discord';
+export { MessengerLarkBinder } from './lark';
 export { MessengerPlatformRegistry } from './registry';
 export { MessengerSlackBinder, slackWebhookGate } from './slack';
 export { MessengerTelegramBinder } from './telegram';
@@ -21,4 +23,5 @@ export type {
 export const messengerPlatformRegistry = new MessengerPlatformRegistry()
   .register(slack)
   .register(telegram)
-  .register(discord);
+  .register(discord)
+  .register(lark);

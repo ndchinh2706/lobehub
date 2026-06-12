@@ -22,7 +22,12 @@ interface BlockedInstall {
   platform: 'slack' | 'discord';
 }
 
-const VALID_PLATFORMS: ReadonlySet<MessengerPlatform> = new Set(['slack', 'telegram', 'discord']);
+const VALID_PLATFORMS: ReadonlySet<MessengerPlatform> = new Set([
+  'slack',
+  'telegram',
+  'discord',
+  'lark',
+]);
 
 const isMessengerPlatform = (value: string | undefined): value is MessengerPlatform =>
   !!value && VALID_PLATFORMS.has(value as MessengerPlatform);

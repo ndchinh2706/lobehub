@@ -4,6 +4,7 @@ import { memo } from 'react';
 
 import type { MessengerPlatform } from '../../constants';
 import DiscordBody from './Discord';
+import LarkBody from './Lark';
 import type { ExistingLink, PeekedToken, PlatformMeta } from './shared';
 import SlackBody from './Slack';
 import TelegramBody from './Telegram';
@@ -29,6 +30,9 @@ const Body = memo<BodyProps>(({ platform, ...rest }) => {
     }
     case 'telegram': {
       return <TelegramBody {...rest} />;
+    }
+    case 'lark': {
+      return <LarkBody {...rest} />;
     }
   }
 });

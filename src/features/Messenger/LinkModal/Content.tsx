@@ -5,6 +5,7 @@ import { memo } from 'react';
 
 import type { MessengerPlatform } from '../constants';
 import DiscordLinkBody from './Discord';
+import LarkLinkBody from './Lark';
 import SlackLinkBody from './Slack';
 import TelegramLinkBody from './Telegram';
 
@@ -26,6 +27,9 @@ const LinkModalContent = memo<LinkModalContentProps>(({ appId, botUsername, name
       }
       case 'telegram': {
         return <TelegramLinkBody botUsername={botUsername} name={name} />;
+      }
+      case 'lark': {
+        return <LarkLinkBody name={name} />;
       }
     }
   };

@@ -8,6 +8,7 @@ export {
 export { getMessengerRouter, MessengerRouter } from './MessengerRouter';
 export { messengerPlatformRegistry } from './platforms';
 export { MessengerDiscordBinder } from './platforms/discord';
+export { MessengerLarkBinder } from './platforms/lark';
 export { MessengerSlackBinder } from './platforms/slack';
 export { MessengerTelegramBinder } from './platforms/telegram';
 export type { MessengerPlatformBinder } from './types';

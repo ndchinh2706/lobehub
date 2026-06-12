@@ -7,6 +7,7 @@ import { withScopedPermission } from '@/business/server/trpc-middlewares/rbacPer
 import {
   getEnabledMessengerPlatforms,
   getMessengerDiscordConfig,
+  getMessengerLarkConfig,
   getMessengerSlackConfig,
   getMessengerTelegramConfig,
   isMessengerPlatformEnabled,
@@ -32,6 +33,7 @@ import { SlackApi } from '@/server/services/bot/platforms/slack/api';
 import {
   consumeLinkToken,
   MessengerDiscordBinder,
+  MessengerLarkBinder,
   messengerPlatformRegistry,
   MessengerSlackBinder,
   MessengerTelegramBinder,
@@ -43,6 +45,7 @@ const platformEnum = z.enum([
   'telegram',
   'slack',
   'discord',
+  'lark',
 ]) satisfies z.ZodType<MessengerPlatform>;
 
 const REVOKED_SLACK_AUTH_ERRORS = new Set([
@@ -203,10 +206,11 @@ export const messengerRouter = router({
       .listSerializedPlatforms()
       .filter((def) => enabledSet.has(def.id));
 
-    const [discordConfig, slackConfig, telegramConfig] = await Promise.all([
+    const [discordConfig, slackConfig, telegramConfig, larkConfig] = await Promise.all([
       enabledSet.has('discord') ? getMessengerDiscordConfig() : Promise.resolve(null),
       enabledSet.has('slack') ? getMessengerSlackConfig() : Promise.resolve(null),
       enabledSet.has('telegram') ? getMessengerTelegramConfig() : Promise.resolve(null),
+      enabledSet.has('lark') ? getMessengerLarkConfig() : Promise.resolve(null),
     ]);
 
     return definitions.map((def) => ({
@@ -216,7 +220,9 @@ export const messengerRouter = router({
           ? slackConfig?.appId
           : def.id === 'discord'
             ? discordConfig?.applicationId
-            : undefined,
+            : def.id === 'lark'
+              ? larkConfig?.appId
+              : undefined,
       // Telegram-only: deep-link target (`https://t.me/<botUsername>`) — no
       // direct equivalent on Slack/Discord, both of which use App/Application
       // IDs to deep-link to the bot.
@@ -679,6 +685,10 @@ const notifyLinkSuccess = async (
       }
       case 'discord': {
         await new MessengerDiscordBinder().notifyLinkSuccess(params);
+        break;
+      }
+      case 'lark': {
+        await new MessengerLarkBinder().notifyLinkSuccess(params);
         break;
       }
     }

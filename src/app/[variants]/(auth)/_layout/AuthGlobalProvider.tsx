@@ -7,6 +7,7 @@ import NextThemeProvider from '@/layout/GlobalProvider/NextThemeProvider';
 import StyleRegistry from '@/layout/GlobalProvider/StyleRegistry';
 import { getServerFeatureFlagsStateFromRuntimeConfig } from '@/server/featureFlags';
 import { getServerAuthConfig } from '@/server/globalConfig/getServerAuthConfig';
+import { ServerConfigStoreProvider } from '@/store/serverConfig/Provider';
 import { RouteVariants } from '@/utils/server/routeVariants';
 
 import AuthLocale from './AuthLocale';
@@ -34,9 +35,16 @@ const AuthGlobalProvider = async ({ children, variants }: AuthGlobalProviderProp
               segmentVariants={variants}
               serverConfig={serverConfig}
             >
-              <AnalyticsRSCProvider>
-                <AuthProvider>{children}</AuthProvider>
-              </AnalyticsRSCProvider>
+              <ServerConfigStoreProvider
+                featureFlags={featureFlags}
+                isMobile={isMobile}
+                segmentVariants={variants}
+                serverConfig={serverConfig}
+              >
+                <AnalyticsRSCProvider>
+                  <AuthProvider>{children}</AuthProvider>
+                </AnalyticsRSCProvider>
+              </ServerConfigStoreProvider>
             </AuthServerConfigProvider>
           </AuthThemeLite>
         </NextThemeProvider>

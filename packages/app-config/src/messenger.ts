@@ -43,7 +43,7 @@ export const getMessengerConfig = () => {
 
 export const messengerEnv = getMessengerConfig();
 
-export type MessengerPlatform = 'telegram' | 'slack' | 'discord';
+export type MessengerPlatform = 'telegram' | 'slack' | 'discord' | 'lark';
 
 export interface MessengerTelegramConfig {
   botToken: string;
@@ -56,6 +56,13 @@ export interface MessengerSlackConfig {
   clientId: string;
   clientSecret: string;
   signingSecret: string;
+}
+
+export interface MessengerLarkConfig {
+  /** Lark App ID (`cli_xxxx`) — stored plaintext on `system_bot_providers.application_id`. */
+  appId: string;
+  /** Lark App Secret — encrypted in `credentials.appSecret`. Used for API calls. */
+  appSecret: string;
 }
 
 export interface MessengerDiscordConfig {
@@ -160,6 +167,17 @@ export const getMessengerDiscordConfig = async (): Promise<MessengerDiscordConfi
   });
 };
 
+export const getMessengerLarkConfig = async (): Promise<MessengerLarkConfig | null> => {
+  return fetchAndCache<MessengerLarkConfig>('lark', (row) => {
+    const c = row.credentials as Partial<Omit<MessengerLarkConfig, 'appId'>>;
+    if (!row.applicationId || !c.appSecret) return null;
+    return {
+      appId: row.applicationId,
+      appSecret: c.appSecret,
+    };
+  });
+};
+
 export const isMessengerPlatformEnabled = async (platform: MessengerPlatform): Promise<boolean> => {
   switch (platform) {
     case 'telegram': {
@@ -171,6 +189,9 @@ export const isMessengerPlatformEnabled = async (platform: MessengerPlatform): P
     case 'discord': {
       return !!(await getMessengerDiscordConfig());
     }
+    case 'lark': {
+      return !!(await getMessengerLarkConfig());
+    }
     default: {
       return false;
     }
@@ -178,7 +199,7 @@ export const isMessengerPlatformEnabled = async (platform: MessengerPlatform): P
 };
 
 export const getEnabledMessengerPlatforms = async (): Promise<MessengerPlatform[]> => {
-  const platforms = ['telegram', 'slack', 'discord'] as const;
+  const platforms = ['telegram', 'slack', 'discord', 'lark'] as const;
   const checks = await Promise.all(
     platforms.map(async (p) => ((await isMessengerPlatformEnabled(p)) ? p : null)),
   );

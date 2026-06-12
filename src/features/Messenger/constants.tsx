@@ -1,10 +1,11 @@
-import { Discord, Slack, Telegram } from '@lobehub/ui/icons';
+import { Discord, Lark, Slack, Telegram } from '@lobehub/ui/icons';
 import type { ReactNode } from 'react';
 
-export type MessengerPlatform = 'telegram' | 'slack' | 'discord';
+export type MessengerPlatform = 'telegram' | 'slack' | 'discord' | 'lark';
 
 export const PLATFORM_TAB_ICONS: Record<MessengerPlatform, ReactNode> = {
   discord: <Discord.Color size={16} />,
+  lark: <Lark.Color size={16} />,
   slack: <Slack.Color size={16} />,
   telegram: <Telegram.Color size={16} />,
 };
@@ -18,6 +19,7 @@ export const PlatformAvatar = ({
 }) => {
   if (platform === 'telegram') return <Telegram.Avatar size={size} />;
   if (platform === 'discord') return <Discord.Avatar size={size} />;
+  if (platform === 'lark') return <Lark.Avatar size={size} />;
   return <Slack.Avatar size={size} />;
 };
 
@@ -30,6 +32,7 @@ export const PlatformBrandIcon = ({
 }) => {
   if (platform === 'telegram') return <Telegram.Color size={size} />;
   if (platform === 'discord') return <Discord.Color size={size} />;
+  if (platform === 'lark') return <Lark.Color size={size} />;
   return <Slack.Color size={size} />;
 };
 

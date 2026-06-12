@@ -4,6 +4,7 @@ import { memo } from 'react';
 
 import type { MessengerPlatform } from '../constants';
 import DiscordDetail from './Discord';
+import LarkDetail from './Lark';
 import SlackDetail from './Slack';
 import TelegramDetail from './Telegram';
 
@@ -26,6 +27,9 @@ const IntegrationDetail = memo<IntegrationDetailProps>(({ platform, ...rest }) =
     }
     case 'telegram': {
       return <TelegramDetail {...rest} />;
+    }
+    case 'lark': {
+      return <LarkDetail {...rest} />;
     }
   }
 });
