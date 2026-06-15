@@ -38,6 +38,7 @@ import { type LobeToolType } from '@/types/tool/tool';
 import AgentSkillItem from './AgentSkillItem';
 import BuiltinSkillItem from './BuiltinSkillItem';
 import KlavisSkillItem from './KlavisSkillItem';
+import LarkSkillItem from './LarkSkillItem';
 import LobehubSkillItem from './LobehubSkillItem';
 import McpSkillItem from './McpSkillItem';
 import type { ToolDetailType } from './SkillDetail';
@@ -449,6 +450,13 @@ const SkillList = memo<SkillListProps>(
 
     return (
       <div className={styles.container}>
+        {isConnectorView &&
+          renderSection(
+            'larkConnectors',
+            t('skillGroup.larkConnectors', 'Lark / Feishu'),
+            <LarkSkillItem />,
+          )}
+
         {hasBuiltinTools &&
           renderSection(
             'builtinTools',
@@ -558,7 +566,6 @@ const SkillList = memo<SkillListProps>(
             t('skillGroup.customSkills', '自定义 Skills'),
             renderUserAgentSkills(),
           )}
-
       </div>
     );
   },
