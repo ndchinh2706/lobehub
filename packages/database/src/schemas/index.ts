@@ -17,6 +17,7 @@ export * from './documentHistory';
 export * from './documentShare';
 export * from './file';
 export * from './generation';
+export * from './larkUserOAuth';
 export * from './llmGenerationTracing';
 export * from './message';
 export * from './messengerAccountLink';
